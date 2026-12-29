@@ -1,6 +1,9 @@
-data/
+data-raw/raw/
+data-raw/*.parquet
+docs
 .DS_Store
+.Rproj.user
+.Rhistory
 README_files/*
 README.html
-raw-data/
 DEVELOPERS_files/*

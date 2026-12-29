@@ -1,0 +1,21 @@
+# This file tells the R package where to download each ready-to-use dataset.
+# These are data versions, separate from the package version in DESCRIPTION.
+# The newest data version is at the top and is the default in the `get_*()` functions.
+# New release tags use {dataset}-v{version}, e.g. "prevalence-v0.2.0".
+# Data version 0.1.0 of all datasets was published in one release.
+
+datasets:
+  prevalence:
+    versions:
+      - version: "0.2.0"
+        url: "https://github.com/bennettoxford/qof/releases/download/prevalence-v0.2.0/prevalence.parquet"
+      - version: "0.1.0"
+        url: "https://github.com/bennettoxford/qof/releases/download/2025-26-v2/prevalence.parquet"
+  achievement:
+    versions:
+      - version: "0.1.0"
+        url: "https://github.com/bennettoxford/qof/releases/download/2025-26-v2/achievement.parquet"
+  geography:
+    versions:
+      - version: "0.1.0"
+        url: "https://github.com/bennettoxford/qof/releases/download/2025-26-v2/geography.parquet"

@@ -1,0 +1,32 @@
+Package: qof
+Title: Public Quality and Outcomes Framework (QOF) Data in R
+Version: 0.1.0
+Authors@R: 
+    person("Milan", "Wiedemann", email = "milan.wiedemann@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0003-1991-282X"))
+Description: Analysis-ready datasets of publicly available Quality and
+    Outcomes Framework (QOF) data for GP practices in England.
+License: MIT + file LICENSE
+URL: https://github.com/bennettoxford/qof, https://bennettoxford.github.io/qof/
+BugReports: https://github.com/bennettoxford/qof/issues
+Depends:
+    R (>= 4.1)
+Imports:
+    cli,
+    curl,
+    dplyr (>= 1.1.0),
+    nanoparquet (>= 0.4.0),
+    purrr (>= 1.0.0),
+    rlang,
+    tibble,
+    tools,
+    utils,
+    yaml
+Suggests:
+    testthat (>= 3.1.7),
+    withr
+Config/Needs/website: ggplot2, patchwork, quarto, tidyr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0

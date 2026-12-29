@@ -1,0 +1,167 @@
+---
+title: "Prevalence"
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+---
+
+## Dataset description
+
+The prevalence data has the number of patients on each Quality and Outcomes Framework (QOF) disease register.
+
+```{r}
+#| label: tbl-prevalence-columns
+#| tbl-cap: "Columns in the prevalence dataset."
+#| echo: false
+tibble::tribble(
+  ~Column, ~Description,
+  "`reporting_period`", "NHS financial year (e.g., `2024-25`)",
+  "`start_date`", "Start date of the reporting period",
+  "`end_date`", "End date of the reporting period",
+  "`practice_code`", "GP practice code",
+  "`group_code`", "Code of the condition (e.g., `DM` for diabetes mellitus)",
+  "`group_name`", "Name of the condition, available from data version 0.2.0",
+  "`register_name`", "Name of the disease register, available from data version 0.2.0 and only for 2013-14 and 2025-26",
+  "`register`", "Number of patients on the disease register, missing for some practices between 2014-15 and 2018-19",
+  "`practice_list_size`", "Number of patients registered at the GP practice, for some registers only in the relevant age group (see @tbl-age-groups)",
+  "`patient_list_type`", "Patients included in `practice_list_size` (e.g., `TOTAL` for all patients), missing for 2014-15"
+) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: load-data
+#| message: false
+library(qof)
+library(dplyr)
+library(ggplot2)
+library(scales)
+
+df_prevalence <- get_prevalence(version = "0.2.0")
+
+df_prevalence
+```
+
+## Age groups
+
+Some registers only include patients in a [specific age group](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex#qof-prevalence-data).
+For these registers, `practice_list_size` is the number of patients in the same age group.
+@tbl-age-groups shows the labels used in `patient_list_type`, which changed in 2025-26.
+All other registers use the label `TOTAL`.
+
+```{r}
+#| label: tbl-age-groups
+#| tbl-cap: "Age groups in the prevalence dataset from 2015-16."
+#| echo: false
+tibble::tribble(
+  ~`Age group`, ~Registers, ~`Label to 2024-25`, ~`Label in 2025-26`,
+  "6 and over", "`AST` (from 2020-21)", "`06OV`", "`6_999_X`",
+  "16 and over", "`RA`", "`16OV`", "`16_999_X`",
+  "17 and over", "`DM`", "`17OV`", "`17_999_X`",
+  "18 and over", "`CKD`, `DEP`, `EP`, `NDH`, `OB`", "`18OV`", "`18_999_X`",
+  "50 and over", "`OST`", "`50OV`", "`50_999_X`",
+  "30 to 74", "`CVDPP` (to 2019-20)", "`30_74`", ""
+) |>
+  knitr::kable()
+```
+
+In 2013-14, `practice_list_size` includes all patients for every register.
+In 2014-15, the labels are missing.
+
+## Example: disease registers in England
+
+In this example, we look at four disease registers in England from 2015-16:
+
+- `OB`: obesity, patients aged 18 and over
+- `DEP`: depression, patients aged 18 and over
+- `DM`: diabetes mellitus, patients aged 17 and over
+- `CHD`: coronary heart disease, all patients
+
+We sum the registers and list sizes across all practices and calculate the prevalence for each reporting period:
+
+```{r}
+#| label: registers-england
+df_registers <- df_prevalence |>
+  filter(
+    group_code %in% c("OB", "DEP", "DM", "CHD"),
+    reporting_period >= "2015-16",
+    !is.na(register),
+    !is.na(practice_list_size)
+  ) |>
+  summarise(
+    register = sum(register),
+    list_size = sum(practice_list_size),
+    .by = c(reporting_period, end_date, group_code)
+  ) |>
+  mutate(
+    prevalence = register / list_size,
+    group_name = factor(
+      group_code,
+      levels = c("OB", "DEP", "DM", "CHD"),
+      labels = c(
+        "Obesity (OB)",
+        "Depression (DEP)",
+        "Diabetes mellitus (DM)",
+        "Coronary heart disease (CHD)"
+      )
+    )
+  ) |>
+  arrange(end_date, group_name)
+
+df_registers
+```
+
+@fig-registers-england shows the prevalence for each register and reporting period.
+Changes over time need to be interpreted carefully.
+The drop in obesity in 2020-21 is [likely to be due to fewer face-to-face consultations](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2020-21/frequently-asked-questions) during the COVID-19 pandemic, because patients needed a body mass index (BMI) of 30 or more recorded in the previous 12 months to be on the register.
+The drop in depression in 2023-24 is due to a [change to the register](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex), which only included new diagnoses in that year.
+
+```{r}
+#| label: fig-registers-england
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-cap: "Recorded prevalence of obesity, depression, diabetes mellitus, and coronary heart disease in England, 2015-16 to 2025-26."
+#| fig-alt: "Line chart of recorded prevalence in England from 2015-16 to 2025-26, with one line each for obesity, depression, diabetes mellitus, and coronary heart disease."
+#| fig-width: 8
+#| fig-height: 4.6
+df_registers |>
+  ggplot(
+    aes(
+      x = end_date,
+      y = prevalence,
+      colour = group_name,
+      shape = group_name
+    )
+  ) +
+  geom_line(alpha = 0.3) +
+  geom_point() +
+  scale_x_date(
+    breaks = unique(df_registers$end_date),
+    labels = label_date("%b\n%Y")
+  ) +
+  scale_y_continuous(labels = label_percent(), limits = c(0, NA)) +
+  scale_colour_brewer(palette = "Dark2") +
+  labs(
+    x = "End date of annual reporting period",
+    y = "Recorded prevalence",
+    colour = NULL,
+    shape = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+## Notes
+
+- Heart failure (`HF`) has two [disease registers](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex#registers) in 2013-14 and 2025-26, one for all heart failure and one for heart failure due to left ventricular systolic dysfunction (LVSD). Use `register_name` to select one of them.
+- Depression (`DEP`) only includes [new diagnoses](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex) in 2023-24. From 2024-25, it includes all patients on the depression register again. The number of new diagnoses in 2023-24 and 2024-25 is in the [achievement data](achievement.html) (`DEP004`, `newly_diagnosed`).
+- The definitions of the registers may change over time. For example, the obesity (`OB`) register uses a [lower BMI threshold](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/frequently-asked-questions) for patients from some ethnic backgrounds from 2023-24.
+- [List sizes](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex#practice-list-sizes) are from 1 January of the reporting year before 2015-16, and from 1 April after the end of the reporting year from 2015-16.
+
+## Resources
+
+- [QOF publications](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data) with the reports and raw data for each reporting period
+- [Technical annex 2025-26](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex) with definitions of the registers, list sizes, and measures
+- [Data quality annex 2025-26](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex) with changes to the indicators in each reporting period
+- [Business rules](https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/business-rules) with the rules behind each register and indicator
+- [QOF guidance 2025/26](https://www.england.nhs.uk/wp-content/uploads/2025/03/quality-outcomes-framework-guidance-for-2025-26.pdf) with the rationale for each indicator
