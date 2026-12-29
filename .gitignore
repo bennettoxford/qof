@@ -7,3 +7,5 @@ docs
 README_files/*
 README.html
 DEVELOPERS_files/*
+inst/doc
+**/.quarto/

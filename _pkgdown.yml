@@ -3,15 +3,30 @@ url: https://bennettoxford.github.io/qof/
 template:
   bootstrap: 5
 
+redirects:
+- ["articles/get-started.html", "articles/qof.html"]
+
 navbar:
   structure:
-    left: [get-started, guides, reference, news]
+    left: [get-started, guides, datasets, reference, news]
   components:
     get-started:
       text: Get started
-      href: articles/get-started.html
+      href: articles/qof.html
     guides:
       text: How-to guides
+      menu:
+      - text: Prevalence
+      - text: Calculate prevalence over time
+        href: articles/prevalence-trends.html
+      - text: Calculate prevalence by region
+        href: articles/prevalence-by-region.html
+      - text: '---------'
+      - text: Achievement
+      - text: Calculate achievement over time
+        href: articles/achievement-trends.html
+    datasets:
+      text: Datasets
       menu:
       - text: Prevalence
         href: articles/prevalence.html
@@ -19,19 +34,26 @@ navbar:
         href: articles/achievement.html
       - text: Geography
         href: articles/geography.html
-    reference:
-      text: Function reference
-      href: reference/index.html
+    news:
+      text: News
+      href: news/index.html
 
 articles:
 - title: Get started
   contents:
-  - articles/get-started
-- title: How-to guides
+  - qof
+- title: "How-to guides: Prevalence"
   contents:
-  - articles/prevalence
-  - articles/achievement
-  - articles/geography
+  - prevalence-trends
+  - prevalence-by-region
+- title: "How-to guides: Achievement"
+  contents:
+  - achievement-trends
+- title: Datasets
+  contents:
+  - prevalence
+  - achievement
+  - geography
 
 reference:
 - title: Datasets

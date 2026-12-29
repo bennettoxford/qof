@@ -1,10 +1,21 @@
 ---
 title: "Get started"
+vignette: >
+  %\VignetteIndexEntry{Get started}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
 knitr:
   opts_chunk:
     collapse: true
     comment: "#>"
 ---
+
+```{r}
+#| label: setup
+#| include: false
+# The guides download data, so the code only runs when building the website
+knitr::opts_chunk$set(eval = identical(Sys.getenv("IN_PKGDOWN"), "true"))
+```
 
 This guide shows how to get the Quality and Outcomes Framework (QOF) data in R and Python.
 QOF is a [voluntary scheme](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex) for GP practices in England.
@@ -47,6 +58,28 @@ df_prevalence <- get_prevalence(version = "0.2.0")
 
 To remove all stored files, use `qof_cache_clear()`.
 
+### Calculate prevalence in England
+
+The data has one row for each GP practice, reporting period, and disease register.
+To get the prevalence of diabetes mellitus (`DM`) in England, sum the register and list size across all practices:
+
+```{r}
+#| label: prevalence-england
+#| message: false
+library(dplyr)
+
+df_prevalence |>
+  filter(
+    group_code == "DM",
+    reporting_period >= "2021-22"
+  ) |>
+  summarise(
+    prevalence = sum(register) / sum(practice_list_size),
+    .by = reporting_period
+  ) |>
+  arrange(reporting_period)
+```
+
 ## Python
 
 The data is published as Parquet files, so you can read it without the R package.
@@ -65,11 +98,17 @@ The release is part of the link, so the data behind a link does not change.
 
 ## Next steps
 
-The how-to guides describe the columns of each dataset and show an example:
+The dataset pages describe the columns of each dataset:
 
-- [Prevalence](prevalence.html)
-- [Achievement](achievement.html)
-- [Geography](geography.html)
+- `vignette("prevalence")`
+- `vignette("achievement")`
+- `vignette("geography")`
+
+The how-to guides show worked examples:
+
+- `vignette("prevalence-trends")`
+- `vignette("prevalence-by-region")`
+- `vignette("achievement-trends")`
 
 ## Resources
 

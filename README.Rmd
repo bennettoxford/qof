@@ -76,8 +76,8 @@ tibble(dataset = c("prevalence", "achievement", "geography")) |>
   )
 ```
 
-The how-to guides describe the columns and show an example for the [prevalence](https://bennettoxford.github.io/qof/articles/prevalence.html), [achievement](https://bennettoxford.github.io/qof/articles/achievement.html), and [geography](https://bennettoxford.github.io/qof/articles/geography.html) data.
-To use the data in Python, see [Get started](https://bennettoxford.github.io/qof/articles/get-started.html).
+The dataset pages describe the columns of the [prevalence](https://bennettoxford.github.io/qof/articles/prevalence.html), [achievement](https://bennettoxford.github.io/qof/articles/achievement.html), and [geography](https://bennettoxford.github.io/qof/articles/geography.html) data.
+To use the data in Python, see [Get started](https://bennettoxford.github.io/qof/articles/qof.html).
 
 ## Resources
 
