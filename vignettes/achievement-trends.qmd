@@ -1,0 +1,167 @@
+---
+title: "Calculate achievement over time"
+vignette: >
+  %\VignetteIndexEntry{Calculate achievement over time}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# The guides download data, so the code only runs when building the website
+in_pkgdown <- identical(Sys.getenv("IN_PKGDOWN"), "true")
+knitr::opts_chunk$set(eval = in_pkgdown)
+```
+
+This guide shows how to calculate the percentage of patients who meet an indicator in England for each reporting period.
+See `vignette("achievement")` for a description of the dataset.
+
+In this example, we examine physical health checks for patients with severe mental illness, including schizophrenia, bipolar affective disorder, and other psychoses.
+We select four indicators that show the percentage of patients with a record of each check in the preceding 12 months:
+
+- `MH003`: blood pressure
+- `MH006`: body mass index (BMI)
+- `MH007`: alcohol consumption
+- `MH012`: blood glucose or glycated haemoglobin (HbA1c)
+
+## Load the data
+
+```{r}
+#| label: load-data
+#| message: false
+library(qof)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(scales)
+
+df_achievement <- get_achievement(version = "0.1.0")
+```
+
+## Calculate the percentage
+
+There is one row for each measure.
+We select these indicators, sum the values across all practices, and calculate the percentage for each reporting period:
+
+```{r}
+#| label: mh-checks
+df_mh_checks <- df_achievement |>
+  filter(
+    indicator_code %in% c("MH003", "MH006", "MH007", "MH012"),
+    reporting_period >= "2021-22"
+  ) |>
+  summarise(
+    value = sum(value),
+    .by = c(end_date, indicator_code, measure)
+  ) |>
+  pivot_wider(names_from = measure, values_from = value) |>
+  mutate(
+    rate = numerator / denominator,
+    indicator_name = factor(
+      indicator_code,
+      levels = c("MH003", "MH006", "MH007", "MH012"),
+      labels = c(
+        "Blood pressure (MH003)",
+        "BMI (MH006)",
+        "Alcohol consumption (MH007)",
+        "Blood glucose or HbA1c (MH012)"
+      )
+    )
+  ) |>
+  arrange(end_date, indicator_code)
+
+df_mh_checks
+```
+
+## Create the figures
+
+`r if (in_pkgdown) "@fig-mh-checks-percentage" else "The figure"` shows the percentage of patients with a record of each check.
+Read the [notes on the achievement data](achievement.html#notes) before you compare reporting periods.
+
+```{r}
+#| label: fig-mh-checks-percentage
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-cap: "Percentage of patients with schizophrenia, bipolar affective disorder, and other psychoses who have a record of each physical health check in the preceding 12 months in England, 2021-22 to 2025-26."
+#| fig-alt: "Line chart of the percentage of patients with a recorded check in England from 2021-22 to 2025-26, with one line for each check."
+#| fig-width: 8
+#| fig-height: 4.6
+df_mh_checks |>
+  ggplot(
+    aes(
+      x = end_date,
+      y = rate,
+      colour = indicator_name,
+      shape = indicator_name
+    )
+  ) +
+  geom_line(alpha = 0.3) +
+  geom_point() +
+  scale_x_date(
+    breaks = unique(df_mh_checks$end_date),
+    labels = label_date("%b\n%Y")
+  ) +
+  scale_y_continuous(labels = label_percent()) +
+  scale_colour_brewer(palette = "Dark2") +
+  labs(
+    x = "End date of annual reporting period",
+    y = "Patients with a recorded check",
+    colour = NULL,
+    shape = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+`r if (in_pkgdown) "@fig-mh-checks-counts" else "The figure"` shows the numerator, denominator, and personalised care adjustments (PCAs) for each check.
+
+```{r}
+#| label: fig-mh-checks-counts
+#| code-fold: true
+#| code-summary: "Show figure code"
+#| fig-cap: "Number of patients in the numerator, in the denominator, and with a personalised care adjustment (PCA) for each physical health check in England, 2021-22 to 2025-26."
+#| fig-alt: "Line charts of the numerator, denominator, and personalised care adjustments in England from 2021-22 to 2025-26, with one panel for each measure and one line for each check."
+#| fig-width: 8
+#| fig-height: 4.6
+df_mh_checks |>
+  pivot_longer(
+    c(numerator, denominator, pcas),
+    names_to = "measure",
+    values_to = "value"
+  ) |>
+  mutate(
+    measure = factor(
+      measure,
+      levels = c("numerator", "denominator", "pcas"),
+      labels = c("Numerator", "Denominator", "PCAs")
+    )
+  ) |>
+  ggplot(
+    aes(
+      x = end_date,
+      y = value,
+      colour = indicator_name,
+      shape = indicator_name
+    )
+  ) +
+  geom_line(alpha = 0.3) +
+  geom_point() +
+  facet_wrap(vars(measure)) +
+  scale_x_date(
+    breaks = unique(df_mh_checks$end_date),
+    labels = label_date("%b\n%Y")
+  ) +
+  scale_y_continuous(labels = label_comma(), limits = c(0, NA)) +
+  scale_colour_brewer(palette = "Dark2") +
+  labs(
+    x = "End date of annual reporting period",
+    y = "Number of patients",
+    colour = NULL,
+    shape = NULL
+  ) +
+  theme(legend.position = "bottom", panel.spacing.x = unit(1.5, "lines"))
+```

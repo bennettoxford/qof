@@ -55,13 +55,13 @@ separate from the package version.
 | `get_achievement()` | 2013-14 | 2025-26 | 13 | [0.1.0](https://github.com/bennettoxford/qof/releases/download/2025-26-v2/achievement.parquet) |
 | `get_geography()` | 2013-14 | 2025-26 | 13 | [0.1.0](https://github.com/bennettoxford/qof/releases/download/2025-26-v2/geography.parquet) |
 
-The how-to guides describe the columns and show an example for the
+The dataset pages describe the columns of the
 [prevalence](https://bennettoxford.github.io/qof/articles/prevalence.html),
 [achievement](https://bennettoxford.github.io/qof/articles/achievement.html),
 and
 [geography](https://bennettoxford.github.io/qof/articles/geography.html)
 data. To use the data in Python, see [Get
-started](https://bennettoxford.github.io/qof/articles/get-started.html).
+started](https://bennettoxford.github.io/qof/articles/qof.html).
 
 ## Resources
 
