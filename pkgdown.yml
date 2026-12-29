@@ -2,11 +2,14 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  articles/achievement: achievement.html
-  articles/geography: geography.html
-  articles/get-started: get-started.html
-  articles/prevalence: prevalence.html
-last_built: 2026-12-29T13:08Z
+  achievement-trends: achievement-trends.html
+  achievement: achievement.html
+  geography: geography.html
+  prevalence-by-region: prevalence-by-region.html
+  prevalence-trends: prevalence-trends.html
+  prevalence: prevalence.html
+  qof: qof.html
+last_built: 2026-12-29T23:32Z
 urls:
   reference: https://bennettoxford.github.io/qof/reference
   article: https://bennettoxford.github.io/qof/articles

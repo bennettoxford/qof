@@ -61,6 +61,36 @@ df_prevalence <- get_prevalence(version = "0.2.0")
 To remove all stored files, use
 [`qof_cache_clear()`](https://bennettoxford.github.io/qof/reference/qof_cache_clear.md).
 
+### Calculate prevalence in England
+
+The data has one row for each GP practice, reporting period, and disease
+register. To get the prevalence of diabetes mellitus (`DM`) in England,
+sum the register and list size across all practices:
+
+``` r
+
+library(dplyr)
+
+df_prevalence |>
+  filter(
+    group_code == "DM",
+    reporting_period >= "2021-22"
+  ) |>
+  summarise(
+    prevalence = sum(register) / sum(practice_list_size),
+    .by = reporting_period
+  ) |>
+  arrange(reporting_period)
+#> # A tibble: 5 × 2
+#>   reporting_period prevalence
+#>   <chr>                 <dbl>
+#> 1 2021-22              0.0726
+#> 2 2022-23              0.0745
+#> 3 2023-24              0.0766
+#> 4 2024-25              0.0789
+#> 5 2025-26              0.0813
+```
+
 ## Python
 
 The data is published as Parquet files, so you can read it without the R
@@ -81,12 +111,17 @@ release is part of the link, so the data behind a link does not change.
 
 ## Next steps
 
-The how-to guides describe the columns of each dataset and show an
-example:
+The dataset pages describe the columns of each dataset:
 
-- [Prevalence](https://bennettoxford.github.io/qof/articles/prevalence.md)
-- [Achievement](https://bennettoxford.github.io/qof/articles/achievement.md)
-- [Geography](https://bennettoxford.github.io/qof/articles/geography.md)
+- [`vignette("prevalence")`](https://bennettoxford.github.io/qof/articles/prevalence.md)
+- [`vignette("achievement")`](https://bennettoxford.github.io/qof/articles/achievement.md)
+- [`vignette("geography")`](https://bennettoxford.github.io/qof/articles/geography.md)
+
+The how-to guides show worked examples:
+
+- [`vignette("prevalence-trends")`](https://bennettoxford.github.io/qof/articles/prevalence-trends.md)
+- [`vignette("prevalence-by-region")`](https://bennettoxford.github.io/qof/articles/prevalence-by-region.md)
+- [`vignette("achievement-trends")`](https://bennettoxford.github.io/qof/articles/achievement-trends.md)
 
 ## Resources
 
