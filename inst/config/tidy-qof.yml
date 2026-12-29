@@ -1,0 +1,67 @@
+# Column names and labels for the tidy QOF data
+#
+# missing_values    raw values that mean missing
+# columns           columns to keep, tidy name: [all raw names used so far]
+# optional_columns  same, but for columns that are not in every raw file
+# labels            what the codes mean
+# one_row_per       columns that make a row unique
+#
+# All other steps are in data-raw/<dataset>.R
+
+missing_values: ["", "NA", "Insufficient indicator data", "-", "#VALUE!"]
+
+datasets:
+  prevalence:
+    columns:
+      practice_code: [practice_code, practicecode]
+      group_code: [group_code, indicator_group, indicator_group_code]
+      register: [register, register_size, disease_register_size]
+      practice_list_size: [practice_list_size, practice_listsize, patient_list_size]
+    optional_columns:
+      register_name: [register_name, register_description]
+      patient_list_type: [patient_list_type]
+    labels:
+      # Names from the indicator mapping files. The raw files have a few
+      # different spellings, for example "Obestity" in 2013-14 to 2017-18.
+      group_name:
+        AF: "Atrial fibrillation"
+        AST: "Asthma"
+        CAN: "Cancer"
+        CHD: "Secondary prevention of coronary heart disease"
+        CKD: "Chronic kidney disease"
+        COPD: "Chronic obstructive pulmonary disease"
+        CVDPP: "Cardiovascular disease: primary prevention"
+        DEM: "Dementia"
+        DEP: "Depression"
+        DM: "Diabetes mellitus"
+        EP: "Epilepsy"
+        HF: "Heart failure"
+        HYP: "Hypertension"
+        LD: "Learning disability"
+        MH: "Mental health"
+        NDH: "Non-diabetic hyperglycaemia"
+        OB: "Obesity"
+        OST: "Osteoporosis: secondary prevention of fragility fractures"
+        PAD: "Peripheral arterial disease"
+        PC: "Palliative care"
+        RA: "Rheumatoid arthritis"
+        SMOK: "Smoking"
+        STIA: "Stroke and transient ischaemic attack"
+        THY: "Hypothyroidism"
+    one_row_per: [reporting_period, practice_code, group_code, register_name]
+
+  achievement:
+    columns:
+      practice_code: [practice_code, practicecode]
+      indicator_code: [indicator_code, indicatorcode]
+      measure: [measure]
+      value: [value]
+    one_row_per: [reporting_period, practice_code, indicator_code, measure]
+
+  geography:
+    columns:
+      practice_code: [practice_code, practicecode]
+      practice_name: [practice_name, practicename]
+      region_ods_code: [region_ods_code, regioncode, region_code]
+      region_name: [region_name, regionname]
+    one_row_per: [reporting_period, practice_code]

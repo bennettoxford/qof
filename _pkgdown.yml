@@ -1,0 +1,45 @@
+url: https://bennettoxford.github.io/qof/
+
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    left: [get-started, guides, reference, news]
+  components:
+    get-started:
+      text: Get started
+      href: articles/get-started.html
+    guides:
+      text: How-to guides
+      menu:
+      - text: Prevalence
+        href: articles/prevalence.html
+      - text: Achievement
+        href: articles/achievement.html
+      - text: Geography
+        href: articles/geography.html
+    reference:
+      text: Function reference
+      href: reference/index.html
+
+articles:
+- title: Get started
+  contents:
+  - articles/get-started
+- title: How-to guides
+  contents:
+  - articles/prevalence
+  - articles/achievement
+  - articles/geography
+
+reference:
+- title: Datasets
+  contents:
+  - get_prevalence
+  - get_achievement
+  - get_geography
+  - qof_versions
+- title: Cache management
+  contents:
+  - qof_cache_clear

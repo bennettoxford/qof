@@ -1,0 +1,17 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^\.claude$
+^\.DS_Store$
+^LICENSE\.md$
+^README\.Rmd$
+^README\.html$
+^README_files$
+^DEVELOPERS\.md$
+^DEVELOPERS_files$
+^data-raw$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^justfile$
+^vignettes$
