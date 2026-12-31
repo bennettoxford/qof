@@ -19,7 +19,7 @@ knitr::opts_chunk$set(eval = in_pkgdown)
 ```
 
 This guide shows how to calculate the percentage of patients who meet an indicator in England for each reporting period.
-See `vignette("achievement")` for a description of the dataset.
+See [QOF achievement](achievement.html) for a description of the dataset.
 
 In this example, we examine physical health checks for patients with severe mental illness, including schizophrenia, bipolar affective disorder, and other psychoses.
 We select four indicators that show the percentage of patients with a record of each check in the preceding 12 months:

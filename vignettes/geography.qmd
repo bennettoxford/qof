@@ -1,7 +1,7 @@
 ---
-title: "Geography"
+title: "GP practices and regions"
 vignette: >
-  %\VignetteIndexEntry{Geography}
+  %\VignetteIndexEntry{GP practices and regions}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -63,7 +63,7 @@ df_geography |>
   distinct(reporting_period, region_name)
 ```
 
-See `vignette("prevalence-by-region")` for a worked example.
+See [Calculate prevalence by region](prevalence-by-region.html) for a worked example.
 
 ## Notes
 

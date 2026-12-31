@@ -1,7 +1,7 @@
 ---
-title: "Achievement"
+title: "QOF achievement"
 vignette: >
-  %\VignetteIndexEntry{Achievement}
+  %\VignetteIndexEntry{QOF achievement}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -51,12 +51,12 @@ df_achievement <- get_achievement(version = "0.1.0")
 df_achievement
 ```
 
-See `vignette("achievement-trends")` for a worked example.
+See [Calculate achievement over time](achievement-trends.html) for a worked example.
 
 ## Notes
 
 - [Personalised care adjustments (PCAs)](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex#qof-pca-data) remove patients from the denominator, for example if an intervention is clinically unsuitable or the patient chose not to receive it.
-- [Payment protection](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex) was applied in 2020-21, 2021-22, 2023-24, and 2024-25. This means that achievement for some indicators may not reflect activity in these reporting periods. For more information, see [Comparing QOF data over time](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex#comparing-qof-data-over-time) in the technical annex.
+- [Payment protection](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex) was applied in 2020-21, 2021-22, 2023-24, and 2024-25. This means that achievement for some indicators may not reflect activity in these reporting periods. See [Comparing QOF data over time](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex#comparing-qof-data-over-time) in the technical annex.
 
 ## Resources
 

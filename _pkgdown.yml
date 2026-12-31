@@ -3,16 +3,10 @@ url: https://bennettoxford.github.io/qof/
 template:
   bootstrap: 5
 
-redirects:
-- ["articles/get-started.html", "articles/qof.html"]
-
 navbar:
   structure:
-    left: [get-started, guides, datasets, reference, news]
+    left: [intro, guides, datasets, reference, news]
   components:
-    get-started:
-      text: Get started
-      href: articles/qof.html
     guides:
       text: How-to guides
       menu:
@@ -28,11 +22,11 @@ navbar:
     datasets:
       text: Datasets
       menu:
-      - text: Prevalence
+      - text: QOF prevalence
         href: articles/prevalence.html
-      - text: Achievement
+      - text: QOF achievement
         href: articles/achievement.html
-      - text: Geography
+      - text: GP practices and regions
         href: articles/geography.html
     news:
       text: News

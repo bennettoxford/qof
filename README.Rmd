@@ -22,40 +22,15 @@ devtools::load_all(quiet = TRUE)
 [![R-CMD-check](https://github.com/bennettoxford/qof/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bennettoxford/qof/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-> This package is still in development.
-> If you spot anything that looks wrong, please let us know or open an issue.
+## Overview
 
 The `qof` package provides tidy, analysis-ready data from the Quality and Outcomes Framework (QOF), a voluntary scheme that aims to improve the quality of care in GP practices in England.
 It combines the [QOF results](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data) published by NHS England every year since 2013-14.
-
-## Installation
-
-Install the development version of the package from GitHub:
-
-```r
-# install.packages("pak")
-pak::pak("bennettoxford/qof")
-```
-
-## Usage
-
-```r
-library(qof)
-
-# Load the latest data version
-df_prevalence <- get_prevalence()
-
-# Load a specific data version
-df_prevalence <- get_prevalence(version = "0.2.0")
-```
-
-Files are stored locally after the first download.
-Use `qof_versions("prevalence")` to list all available data versions of a dataset and `qof_cache_clear()` to clear the cache.
+Want to work with the data in R or Python? See the [Get started](https://bennettoxford.github.io/qof/articles/qof.html) guide.
 
 ## Available datasets
 
-Data can be accessed from R using the `get_*()` functions or downloaded directly as [Parquet](https://parquet.apache.org/) files using the links in the table below.
-Each dataset has its own data version, which is separate from the package version.
+Load the data in R with the `get_*()` functions, or download it as [Parquet](https://parquet.apache.org/) files with the links in the _Data version_ column.
 
 ```{r data, echo = FALSE}
 periods <- sort(names(read_config("raw-qof")$periods))
@@ -76,14 +51,31 @@ tibble(dataset = c("prevalence", "achievement", "geography")) |>
   )
 ```
 
-The dataset pages describe the columns of the [prevalence](https://bennettoxford.github.io/qof/articles/prevalence.html), [achievement](https://bennettoxford.github.io/qof/articles/achievement.html), and [geography](https://bennettoxford.github.io/qof/articles/geography.html) data.
-To use the data in Python, see [Get started](https://bennettoxford.github.io/qof/articles/qof.html).
+Read more about [QOF prevalence](https://bennettoxford.github.io/qof/articles/prevalence.html), [QOF achievement](https://bennettoxford.github.io/qof/articles/achievement.html), and [GP practices and regions](https://bennettoxford.github.io/qof/articles/geography.html).
 
-## Resources
+## Installation
 
-- [2025-26 technical annex](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex): Definitions of the raw data
-- [QOF publications](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data): The raw data files for each reporting period
-- [QOF business rules](https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/business-rules): The clinical codes and rules behind each indicator
+Install the development version from GitHub:
+
+```r
+# install.packages("pak")
+pak::pak("bennettoxford/qof")
+```
+
+## Usage
+
+```r
+library(qof)
+
+# Load the latest data version
+df_prevalence <- get_prevalence()
+
+# Load a specific data version
+df_prevalence <- get_prevalence(version = "0.2.0")
+```
+
+Files are stored locally after the first download.
+`qof_versions("prevalence")` lists all data versions, and `qof_cache_clear()` clears the cache.
 
 ## For developers
 
@@ -91,5 +83,11 @@ See [DEVELOPERS.md](DEVELOPERS.md).
 
 ## Licence
 
+### R package
+
 The `qof` package is licensed under the [MIT License](LICENSE.md).
-The source data is available under the [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains information from NHS England, licensed under the current version of the Open Government Licence.
+
+### QOF data
+
+The source data is available under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+Contains information from NHS England, licensed under the current version of the Open Government Licence.
