@@ -41,14 +41,11 @@ get_prevalence()
 #> #   practice_list_size <dbl>, patient_list_type <chr>
 ```
 
-Files are stored locally after the first download, so you do not need to
-download them again.
+Files are stored locally after the first download.
 
-Each dataset has its own data version, which is separate from the
-version of the R package. By default you get the latest data version
-that is available in your installed package version. To get newer data,
-update the package. To make sure that your analysis always uses the same
-data, set the data version:
+You get the latest data version in your installed package, so update the
+package to get newer data. Set the data version to keep your analysis
+reproducible:
 
 ``` r
 
@@ -58,8 +55,9 @@ qof_versions("prevalence")
 df_prevalence <- get_prevalence(version = "0.2.0")
 ```
 
-To remove all stored files, use
-[`qof_cache_clear()`](https://bennettoxford.github.io/qof/reference/qof_cache_clear.md).
+Use
+[`qof_cache_clear()`](https://bennettoxford.github.io/qof/reference/qof_cache_clear.md)
+to remove all stored files.
 
 ### Calculate prevalence in England
 
@@ -93,8 +91,7 @@ df_prevalence |>
 
 ## Python
 
-The data is published as Parquet files, so you can read it without the R
-package. In Python you can use `pandas`, which also needs `pyarrow`:
+Read the Parquet files with `pandas`:
 
 ``` python
 import pandas as pd
@@ -104,24 +101,29 @@ df_prevalence = pd.read_parquet(
 )
 ```
 
-The links to the latest data version of each dataset are in the table on
-the [home
-page](https://bennettoxford.github.io/qof/#available-datasets). The
-release is part of the link, so the data behind a link does not change.
+The links to all datasets are on the [home
+page](https://bennettoxford.github.io/qof/#available-datasets). Each
+link points to one data version, so the data does not change.
 
 ## Next steps
 
-The dataset pages describe the columns of each dataset:
+Datasets:
 
-- [`vignette("prevalence")`](https://bennettoxford.github.io/qof/articles/prevalence.md)
-- [`vignette("achievement")`](https://bennettoxford.github.io/qof/articles/achievement.md)
-- [`vignette("geography")`](https://bennettoxford.github.io/qof/articles/geography.md)
+- [QOF
+  prevalence](https://bennettoxford.github.io/qof/articles/prevalence.md)
+- [QOF
+  achievement](https://bennettoxford.github.io/qof/articles/achievement.md)
+- [GP practices and
+  regions](https://bennettoxford.github.io/qof/articles/geography.md)
 
-The how-to guides show worked examples:
+How-to guides:
 
-- [`vignette("prevalence-trends")`](https://bennettoxford.github.io/qof/articles/prevalence-trends.md)
-- [`vignette("prevalence-by-region")`](https://bennettoxford.github.io/qof/articles/prevalence-by-region.md)
-- [`vignette("achievement-trends")`](https://bennettoxford.github.io/qof/articles/achievement-trends.md)
+- [Calculate prevalence over
+  time](https://bennettoxford.github.io/qof/articles/prevalence-trends.md)
+- [Calculate prevalence by
+  region](https://bennettoxford.github.io/qof/articles/prevalence-by-region.md)
+- [Calculate achievement over
+  time](https://bennettoxford.github.io/qof/articles/achievement-trends.md)
 
 ## Resources
 

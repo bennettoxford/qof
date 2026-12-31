@@ -1,4 +1,4 @@
-# Prevalence
+# QOF prevalence
 
 ## Dataset description
 
@@ -68,10 +68,10 @@ Table 2: Age groups in the prevalence dataset from 2015-16.
 In 2013-14, `practice_list_size` includes all patients for every
 register. In 2014-15, the labels are missing.
 
-See
-[`vignette("prevalence-trends")`](https://bennettoxford.github.io/qof/articles/prevalence-trends.md)
-and
-[`vignette("prevalence-by-region")`](https://bennettoxford.github.io/qof/articles/prevalence-by-region.md)
+See [Calculate prevalence over
+time](https://bennettoxford.github.io/qof/articles/prevalence-trends.md)
+and [Calculate prevalence by
+region](https://bennettoxford.github.io/qof/articles/prevalence-by-region.md)
 for worked examples.
 
 ## Notes
@@ -85,8 +85,8 @@ for worked examples.
   diagnoses](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex)
   in 2023-24. From 2024-25, it includes all patients on the depression
   register again. The number of new diagnoses in 2023-24 and 2024-25 is
-  in the achievement data (`DEP004`, `newly_diagnosed`), see
-  [`vignette("achievement")`](https://bennettoxford.github.io/qof/articles/achievement.md).
+  in the achievement data (`DEP004`, `newly_diagnosed`), see [QOF
+  achievement](https://bennettoxford.github.io/qof/articles/achievement.md).
 - The definitions of some registers change over time. For example, the
   obesity (`OB`) register uses a [lower body mass index (BMI)
   threshold](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/frequently-asked-questions)

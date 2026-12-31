@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">qof</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,9 +52,9 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-datasets" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Datasets</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-datasets">
-<li><a class="dropdown-item" href="../articles/prevalence.html">Prevalence</a></li>
-    <li><a class="dropdown-item" href="../articles/achievement.html">Achievement</a></li>
-    <li><a class="dropdown-item" href="../articles/geography.html">Geography</a></li>
+<li><a class="dropdown-item" href="../articles/prevalence.html">QOF prevalence</a></li>
+    <li><a class="dropdown-item" href="../articles/achievement.html">QOF achievement</a></li>
+    <li><a class="dropdown-item" href="../articles/geography.html">GP practices and regions</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
@@ -87,7 +87,7 @@
 
 
 
-    <p>This guide shows how to calculate the prevalence of conditions in England for each reporting period. See <code><a href="../articles/prevalence.html">vignette("prevalence")</a></code> for a description of the dataset.</p>
+    <p>This guide shows how to calculate the prevalence of conditions in England for each reporting period. See <a href="prevalence.html">QOF prevalence</a> for a description of the dataset.</p>
 <p>In this example, we examine four disease registers from 2015-16 onwards:</p>
 <ul>
 <li>
@@ -161,7 +161,7 @@
 </div>
 </section><section class="level2"><h2 id="create-a-figure">Create a figure<a class="anchor" aria-label="anchor" href="#create-a-figure"></a>
 </h2>
-<p><a href="#fig-registers-england" class="quarto-xref">Figure 1</a> shows the prevalence for each register and reporting period. Changes over time should be interpreted with caution, as they can also reflect changes in recording or in the register. The drop in obesity in 2020-21 is <a href="https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2020-21/frequently-asked-questions" class="external-link">likely to be due to fewer face-to-face consultations</a> during the COVID-19 pandemic. This is because patients needed a body mass index (BMI) of 30 or more recorded in the previous 12 months to be on the register. The drop in depression in 2023-24 is due to a <a href="https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex" class="external-link">change to the register</a>, which only included new diagnoses in that year.</p>
+<p><a href="#fig-registers-england" class="quarto-xref">Figure 1</a> shows the prevalence for each register and reporting period. Interpret changes over time with caution, as they can also reflect changes in recording or in the register definitions. The drop in obesity in 2020-21 is <a href="https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2020-21/frequently-asked-questions" class="external-link">likely to be due to fewer face-to-face consultations</a> during the COVID-19 pandemic. This is because patients needed a body mass index (BMI) of 30 or more recorded in the previous 12 months to be on the register. The drop in depression in 2023-24 is due to a <a href="https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex" class="external-link">change to the register</a>, which only included new diagnoses in that year.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show figure code</summary><div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df_registers</span> <span class="op">|&gt;</span></span>

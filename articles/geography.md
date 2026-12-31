@@ -1,4 +1,4 @@
-# Geography
+# GP practices and regions
 
 ## Dataset description
 
@@ -68,8 +68,8 @@ df_geography |>
 #> 8 2018-19          North West
 ```
 
-See
-[`vignette("prevalence-by-region")`](https://bennettoxford.github.io/qof/articles/prevalence-by-region.md)
+See [Calculate prevalence by
+region](https://bennettoxford.github.io/qof/articles/prevalence-by-region.md)
 for a worked example.
 
 ## Notes

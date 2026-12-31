@@ -1,8 +1,8 @@
 # Calculate achievement over time
 
 This guide shows how to calculate the percentage of patients who meet an
-indicator in England for each reporting period. See
-[`vignette("achievement")`](https://bennettoxford.github.io/qof/articles/achievement.md)
+indicator in England for each reporting period. See [QOF
+achievement](https://bennettoxford.github.io/qof/articles/achievement.md)
 for a description of the dataset.
 
 In this example, we examine physical health checks for patients with

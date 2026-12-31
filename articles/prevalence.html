@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Prevalence • qof</title>
+<title>QOF prevalence • qof</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="prevalence_files/libs/quarto-html/popper.min.js"></script><script src="prevalence_files/libs/quarto-html/tippy.umd.min.js"></script><link href="prevalence_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="prevalence_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="Prevalence">
+<meta property="og:title" content="QOF prevalence">
 <meta property="og:image" content="https://bennettoxford.github.io/qof/logo.png">
 </head>
 <body>
@@ -28,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">qof</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,9 +52,9 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-datasets" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Datasets</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-datasets">
-<li><a class="dropdown-item" href="../articles/prevalence.html">Prevalence</a></li>
-    <li><a class="dropdown-item" href="../articles/achievement.html">Achievement</a></li>
-    <li><a class="dropdown-item" href="../articles/geography.html">Geography</a></li>
+<li><a class="dropdown-item" href="../articles/prevalence.html">QOF prevalence</a></li>
+    <li><a class="dropdown-item" href="../articles/achievement.html">QOF achievement</a></li>
+    <li><a class="dropdown-item" href="../articles/geography.html">GP practices and regions</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
@@ -73,7 +73,7 @@
 </nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Prevalence</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>QOF prevalence</h1>
 
 
 
@@ -248,12 +248,12 @@ Table 2: Age groups in the prevalence dataset from 2015-16.
 </div>
 </div>
 <p>In 2013-14, <code>practice_list_size</code> includes all patients for every register. In 2014-15, the labels are missing.</p>
-<p>See <code><a href="../articles/prevalence-trends.html">vignette("prevalence-trends")</a></code> and <code><a href="../articles/prevalence-by-region.html">vignette("prevalence-by-region")</a></code> for worked examples.</p>
+<p>See <a href="prevalence-trends.html">Calculate prevalence over time</a> and <a href="prevalence-by-region.html">Calculate prevalence by region</a> for worked examples.</p>
 </section><section class="level2"><h2 id="notes">Notes<a class="anchor" aria-label="anchor" href="#notes"></a>
 </h2>
 <ul>
 <li>Heart failure (<code>HF</code>) has two <a href="https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex#registers" class="external-link">disease registers</a> in 2013-14 and 2025-26, one for all heart failure and one for heart failure due to left ventricular systolic dysfunction (LVSD). Use <code>register_name</code> to select one of them.</li>
-<li>Depression (<code>DEP</code>) only includes <a href="https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex" class="external-link">new diagnoses</a> in 2023-24. From 2024-25, it includes all patients on the depression register again. The number of new diagnoses in 2023-24 and 2024-25 is in the achievement data (<code>DEP004</code>, <code>newly_diagnosed</code>), see <code><a href="../articles/achievement.html">vignette("achievement")</a></code>.</li>
+<li>Depression (<code>DEP</code>) only includes <a href="https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex" class="external-link">new diagnoses</a> in 2023-24. From 2024-25, it includes all patients on the depression register again. The number of new diagnoses in 2023-24 and 2024-25 is in the achievement data (<code>DEP004</code>, <code>newly_diagnosed</code>), see <a href="achievement.html">QOF achievement</a>.</li>
 <li>The definitions of some registers change over time. For example, the obesity (<code>OB</code>) register uses a <a href="https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/frequently-asked-questions" class="external-link">lower body mass index (BMI) threshold</a> for patients from some ethnic backgrounds from 2023-24.</li>
 <li>Until 2014-15, <a href="https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex#practice-list-sizes" class="external-link">list sizes</a> are from 1 January of the reporting year. From 2015-16 onwards, they are from 1 April after the end of the reporting year.</li>
 </ul></section><section class="level2"><h2 id="resources">Resources<a class="anchor" aria-label="anchor" href="#resources"></a>

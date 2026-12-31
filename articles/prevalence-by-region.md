@@ -1,10 +1,10 @@
 # Calculate prevalence by region
 
 This guide shows how to join the geography data to the prevalence data
-and calculate the prevalence in each NHS region. See
-[`vignette("geography")`](https://bennettoxford.github.io/qof/articles/geography.md)
-and
-[`vignette("prevalence")`](https://bennettoxford.github.io/qof/articles/prevalence.md)
+and calculate the prevalence in each NHS region. See [GP practices and
+regions](https://bennettoxford.github.io/qof/articles/geography.md) and
+[QOF
+prevalence](https://bennettoxford.github.io/qof/articles/prevalence.md)
 for a description of each dataset.
 
 In this example, we examine three cardiovascular conditions:

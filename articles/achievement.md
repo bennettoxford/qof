@@ -1,4 +1,4 @@
-# Achievement
+# QOF achievement
 
 ## Dataset description
 
@@ -44,8 +44,8 @@ df_achievement
 #> # ℹ 1 more variable: value <dbl>
 ```
 
-See
-[`vignette("achievement-trends")`](https://bennettoxford.github.io/qof/articles/achievement-trends.md)
+See [Calculate achievement over
+time](https://bennettoxford.github.io/qof/articles/achievement-trends.md)
 for a worked example.
 
 ## Notes
@@ -58,7 +58,7 @@ for a worked example.
   protection](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/data-quality-annex)
   was applied in 2020-21, 2021-22, 2023-24, and 2024-25. This means that
   achievement for some indicators may not reflect activity in these
-  reporting periods. For more information, see [Comparing QOF data over
+  reporting periods. See [Comparing QOF data over
   time](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2025-26/technical-annex#comparing-qof-data-over-time)
   in the technical annex.
 

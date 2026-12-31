@@ -1,8 +1,8 @@
 # Calculate prevalence over time
 
 This guide shows how to calculate the prevalence of conditions in
-England for each reporting period. See
-[`vignette("prevalence")`](https://bennettoxford.github.io/qof/articles/prevalence.md)
+England for each reporting period. See [QOF
+prevalence](https://bennettoxford.github.io/qof/articles/prevalence.md)
 for a description of the dataset.
 
 In this example, we examine four disease registers from 2015-16 onwards:
@@ -79,10 +79,10 @@ df_registers
 ## Create a figure
 
 [Figure 1](#fig-registers-england) shows the prevalence for each
-register and reporting period. Changes over time should be interpreted
-with caution, as they can also reflect changes in recording or in the
-register. The drop in obesity in 2020-21 is [likely to be due to fewer
-face-to-face
+register and reporting period. Interpret changes over time with caution,
+as they can also reflect changes in recording or in the register
+definitions. The drop in obesity in 2020-21 is [likely to be due to
+fewer face-to-face
 consultations](https://digital.nhs.uk/data-and-information/publications/statistical/quality-and-outcomes-framework-achievement-prevalence-and-exceptions-data/2020-21/frequently-asked-questions)
 during the COVID-19 pandemic. This is because patients needed a body
 mass index (BMI) of 30 or more recorded in the previous 12 months to be
